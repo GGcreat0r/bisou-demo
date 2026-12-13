@@ -1,0 +1,581 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Бизу — пространство красоты</title><meta name="robots" content="noindex, nofollow"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,700;1,300&family=Golos+Text:wght@400;500&family=IBM+Plex+Mono:wght@400&family=Marck+Script&display=swap">
+<style>
+/* Layout: строгая сетка на волосяных линиях (как Mecha), сплит-герой, «влёт» в букву O слова BISOUS, прайс-таблицы по вкладкам (как Crisp) */
+:root{
+  --bg:#FBF8F7;          /* молочно-белый с розовым оттенком */
+  --fg:#1C1416;          /* почти чёрный, тёплый */
+  --muted:#7A6B6E;
+  --line:#E5DADB;
+  --red:#D3263A;         /* фирменный красный Бизу */
+  --on-red:#FFF4F4;
+  --soft:#F4ECEC;
+  --display:"Spectral", "Georgia", "Times New Roman", serif;
+  --body:"Golos Text", "Helvetica Neue", Arial, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --script:"Marck Script", "Segoe Script", cursive;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141011;--fg:#F3EBEC;--muted:#A3979A;--line:#30272A;--red:#E23B4E;--on-red:#FFF4F4;--soft:#1C1618;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141011;--fg:#F3EBEC;--muted:#A3979A;--line:#30272A;--red:#E23B4E;--on-red:#FFF4F4;--soft:#1C1618;color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:300;text-wrap:balance;margin:0;letter-spacing:-.015em}
+p{margin:0}
+.lbl{font-family:var(--body);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:500}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.wrap{padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px))}
+@media (min-width:900px){.wrap{padding-left:max(36px, env(safe-area-inset-left,0px));padding-right:max(36px, env(safe-area-inset-right,0px))}}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* кнопки-ячейки как в Mecha */
+.cells{display:flex;flex-wrap:wrap}
+.cell{display:inline-flex;align-items:center;padding:9px 16px;border:1px solid var(--fg);margin-left:-1px;text-decoration:none;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.cell:first-child{margin-left:0}
+.cell:hover,.cell[aria-selected="true"]{background:var(--fg);color:var(--bg)}
+
+/* ===== HERO ===== */
+.hero{display:grid;grid-template-columns:1fr;border-bottom:1px solid var(--line)}
+@media (min-width:900px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,2fr);min-height:clamp(640px,92vh,940px)}}
+.hero-l{display:flex;flex-direction:column;gap:28px;padding-block:28px;border-bottom:1px solid var(--line)}
+@media (min-width:900px){.hero-l{border-bottom:0;border-right:1px solid var(--line)}}
+.logo{display:flex;align-items:flex-end;gap:10px;text-decoration:none;color:var(--red)}
+.logo b{font-family:var(--script);font-weight:400;font-size:54px;line-height:.8}
+.logo span{font-size:11px;line-height:1.2;letter-spacing:.04em;padding-bottom:4px}
+.thread{flex:1;display:grid;place-items:center;min-height:220px}
+.thread svg{width:min(100%,360px);height:auto;overflow:visible}
+.thread path{fill:none;stroke:var(--red);stroke-width:1.6;stroke-linecap:round}
+.dirs{border-top:1px solid var(--line)}
+.dirs a{display:grid;grid-template-columns:1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.dirs a:hover{color:var(--red)}
+.dirs .head{color:var(--muted)}
+.dirs .mono{font-size:12.5px;color:var(--muted)}
+
+@media (max-width:899px){.thread,.dirs{display:none}.hero-l{padding-block:20px 0;border-bottom:0}}
+.hero-r{display:flex;flex-direction:column;gap:32px;padding-block:28px;min-width:0}
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+.manif{display:flex;align-items:center;gap:12px}
+.manif svg{width:30px;height:30px;stroke:var(--fg);fill:none;stroke-width:1}
+.hero h1{font-size:clamp(38px,5.6vw,92px);line-height:1.02;max-width:17ch}
+.hero h1 em{font-style:italic;color:var(--red)}
+.hero-foot{margin-top:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px}
+.chips{display:flex;align-items:center;flex-wrap:wrap;row-gap:8px}
+.chip{padding:8px 14px;border:1px solid var(--fg);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.chip.round{border-radius:999px}
+.chips i{display:block;width:28px;height:1px;background:var(--fg)}
+.cta{position:relative;display:flex;align-items:flex-end;width:min(100%,380px);height:150px;padding:22px 26px;background:var(--red);color:var(--on-red);text-decoration:none;font-size:22px;transition:background .3s}
+.cta:hover{background:var(--fg);color:var(--bg)}
+.cta::before,.cta::after{content:"";position:absolute;background:currentColor}
+.cta::before{top:26px;right:26px;width:34px;height:1px;transform:translateY(17px)}
+.cta::after{top:26px;right:26px;width:1px;height:34px}
+.cta small{position:absolute;left:26px;top:22px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+
+/* ===== ZOOM INTO LETTERS ===== */
+.zoom{position:relative;height:260vh;background:var(--red)}
+.zoom-stick{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
+.zoom-under{position:absolute;inset:0;z-index:1;display:grid;place-items:center;text-align:center;color:var(--on-red);padding:24px}
+.zoom-under p{font-family:var(--display);font-style:italic;font-weight:300;font-size:clamp(26px,3.4vw,52px);max-width:22ch;line-height:1.15;opacity:var(--uo,0)}
+.zoom-under .lbl{display:block;margin-bottom:16px;font-style:normal;font-family:var(--body);font-size:12.5px;opacity:.8}
+.zoom canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.zoom-hint{position:absolute;z-index:1;bottom:28px;left:50%;transform:translateX(-50%);color:var(--muted);font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:var(--ho,1)}
+@media (prefers-reduced-motion:reduce){.zoom{height:auto}.zoom-stick{position:relative;height:auto;padding-block:120px}.zoom canvas,.zoom-hint{display:none}.zoom-under{position:relative}.zoom-under p{opacity:1}}
+
+/* ===== RED ABOUT ===== */
+.about{background:var(--red);color:var(--on-red);padding-block:40px 110px}
+.about-grid{display:grid;gap:40px;border-top:1px solid color-mix(in srgb,var(--on-red) 35%,transparent);padding-top:28px}
+@media (min-width:900px){.about-grid{grid-template-columns:1fr 2fr}}
+.about h2{font-size:clamp(34px,4.4vw,68px);line-height:1.04}
+.about .txt{display:grid;gap:18px;max-width:62ch;font-size:17px}
+.about .txt p:first-child{font-family:var(--display);font-size:clamp(22px,2vw,28px);line-height:1.3;font-weight:300}
+
+/* ===== SECTIONS ===== */
+.sec{padding-block:96px;border-bottom:1px solid var(--line)}
+.sec-head{display:grid;gap:18px;margin-bottom:48px}
+@media (min-width:900px){.sec-head{grid-template-columns:1fr 2fr;align-items:end}}
+.sec-head h2{font-size:clamp(40px,5vw,80px);line-height:1}
+.sec-head p{color:var(--muted);max-width:56ch}
+.sec-head .lbl{color:var(--red);grid-column:1/-1}
+
+/* PRICE */
+.tabs{margin-bottom:36px}
+.tabs .cell{font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-top:-1px}
+.price-panel{display:grid;gap:48px}
+@media (min-width:1000px){.price-panel{grid-template-columns:1fr 1fr;column-gap:56px}}
+.pgroup h3{font-family:var(--body);font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding-bottom:12px;border-bottom:1px solid var(--fg);display:flex;justify-content:space-between}
+.pgroup h3 span{color:var(--muted)}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 20px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.prow .nm{font-size:16.5px;min-width:0}
+.prow .br{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.prow .br span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border:1px solid var(--red);color:var(--red)}
+.prow .note{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.prow .t{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.prow .p{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap;text-align:right}
+@media (max-width:520px){.prow{grid-template-columns:minmax(0,1fr) auto}.prow .t{grid-column:1;grid-row:2}.prow .p{grid-row:1/3;grid-column:2}}
+.price-foot{margin-top:40px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;color:var(--muted);font-size:14px}
+
+/* SIGNATURE */
+.sig{display:grid;border-top:1px solid var(--fg)}
+@media (min-width:900px){.sig{grid-template-columns:repeat(3,1fr)}}
+.sig article{display:flex;flex-direction:column;gap:16px;padding:28px 0 32px;border-bottom:1px solid var(--line)}
+@media (min-width:900px){.sig article{padding:28px 28px 36px;border-bottom:0;border-left:1px solid var(--line)}.sig article:first-child{border-left:0;padding-left:0}}
+.sig .kind{color:var(--red)}
+.sig h3{font-size:clamp(30px,2.8vw,42px);line-height:1.05}
+.sig p{color:var(--muted);max-width:44ch}
+.sig ul{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:14.5px}
+.sig ul li::before{content:"";display:inline-block;width:14px;height:1px;background:var(--red);vertical-align:middle;margin-right:10px}
+.sig .from{margin-top:auto;padding-top:12px;display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line)}
+.sig .from .mono{font-size:20px}
+
+/* BRANDS */
+.brands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+@media (min-width:760px){.brands{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.brands div{display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:128px;padding:16px 18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background .25s,color .25s}
+.brands div:hover{background:var(--red);color:var(--on-red)}
+.brands b{font-family:var(--display);font-weight:400;font-size:clamp(20px,2vw,28px);line-height:1.05}
+.brands small{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.brands div:hover small{color:inherit}
+
+/* TEAM */
+.team{border-top:1px solid var(--fg)}
+.team a{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .3s,color .2s}
+.team a:hover{color:var(--red);padding-left:12px}
+.team .n{font-family:var(--display);font-size:clamp(22px,2.2vw,32px);font-weight:300}
+.team .r{color:var(--muted)}
+.team .go{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:620px){.team a{grid-template-columns:minmax(0,1fr) auto}.team .r{grid-column:1;grid-row:2;font-size:14px;margin-top:-10px}.team .go{grid-row:1/3;grid-column:2}}
+
+/* REVIEWS */
+.revs{display:grid;gap:0;border-top:1px solid var(--fg)}
+@media (min-width:900px){.revs{grid-template-columns:repeat(3,1fr)}}
+.revs figure{margin:0;padding:28px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:20px}
+@media (min-width:900px){.revs figure{padding:28px;border-bottom:0;border-left:1px solid var(--line)}.revs figure:first-child{border-left:0;padding-left:0}}
+.revs blockquote{margin:0;font-family:var(--display);font-size:clamp(21px,1.8vw,26px);line-height:1.3;font-weight:300}
+.revs figcaption{margin-top:auto;display:flex;justify-content:space-between;color:var(--muted);font-size:13.5px}
+.stars{color:var(--red);letter-spacing:3px}
+
+/* GIFT */
+.gift{display:grid;gap:28px;align-items:center;padding:36px;border:1px solid var(--fg)}
+@media (min-width:900px){.gift{grid-template-columns:2fr 1fr}}
+.gift h2{font-size:clamp(32px,3.6vw,56px);line-height:1.04}
+.gift h2 em{color:var(--red)}
+.gift p{color:var(--muted);margin-top:10px}
+.btn{display:inline-flex;justify-content:space-between;align-items:center;gap:24px;padding:16px 22px;background:var(--red);color:var(--on-red);text-decoration:none;font-size:15px;letter-spacing:.06em;text-transform:uppercase;transition:background .25s}
+.btn:hover{background:var(--fg);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--fg)}
+.btn.ghost:hover{background:var(--fg);color:var(--bg)}
+
+/* CONTACTS */
+.contacts{background:var(--fg);color:var(--bg);padding-block:96px 40px}
+.contacts .grid{display:grid;gap:48px}
+@media (min-width:900px){.contacts .grid{grid-template-columns:2fr 1fr 1fr}}
+.contacts h2{font-size:clamp(44px,6vw,104px);line-height:.98}
+.contacts h2 em{color:var(--red);font-style:italic}
+.contacts .col{display:grid;gap:22px;align-content:start}
+.contacts .k{opacity:.6;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.contacts .v{font-size:18px}
+.contacts .phone{font-family:var(--display);font-size:clamp(28px,2.6vw,38px);font-weight:300;user-select:all}
+.contacts .btn{width:100%}
+.contacts .btn.ghost{color:var(--bg);border-color:var(--bg)}
+.contacts .btn.ghost:hover{background:var(--bg);color:var(--fg)}
+.foot{margin-top:96px;padding-top:20px;border-top:1px solid color-mix(in srgb,var(--bg) 25%,transparent);display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end;font-size:13px;opacity:.85}
+.foot b{font-family:var(--script);font-weight:400;font-size:44px;color:var(--red);line-height:.8}
+
+/* CURSOR: квадратик с инверсией */
+.cur{position:fixed;left:0;top:0;width:12px;height:12px;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:9999;transform:translate3d(-100px,-100px,0);transition:width .2s,height .2s,margin .2s;opacity:0}
+@media (pointer:fine){
+  html.has-cur, html.has-cur a, html.has-cur button{cursor:none}
+  html.has-cur .cur{opacity:1}
+  .cur.big{width:34px;height:34px;margin:-11px 0 0 -11px}
+}
+@media (prefers-reduced-motion:reduce){.thread path{stroke-dasharray:none!important;animation:none!important}}
+@keyframes draw{to{stroke-dashoffset:0}}
+</style>
+
+<div class="cur" aria-hidden="true"></div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-l wrap">
+    <a class="logo" href="#top" aria-label="Бизу, пространство красоты"><b>бизу</b><span>пространство<br>красоты</span></a>
+    <div class="thread" aria-hidden="true">
+      <svg viewBox="0 0 360 360"><path id="thread" d="M6 40 C 70 30, 120 90, 150 150 S 190 260, 250 250 S 330 160, 280 130 S 200 170, 230 230 S 300 330, 354 300"/></svg>
+    </div>
+    <nav class="dirs" aria-label="Направления">
+      <a class="head" href="#price"><span class="lbl">Направления</span><span class="mono">услуг</span></a>
+      <div id="dirs"></div>
+    </nav>
+  </div>
+  <div class="hero-r wrap">
+    <div class="topbar">
+      <div class="manif">
+        <span class="lbl">Bisous · с французского «поцелуй в щёку»</span>
+      </div>
+      <nav class="cells lbl" aria-label="Разделы">
+        <a class="cell" href="#price">Прайс</a><a class="cell" href="#brands">Бренды</a><a class="cell" href="#team">Мастера</a><a class="cell" href="#contacts">Контакты</a>
+      </nav>
+    </div>
+    <h1>Пространство красоты в&nbsp;PKROVSKY. Волосы, руки, лицо и&nbsp;тело <em>с&nbsp;французской нежностью</em></h1>
+    <div class="hero-foot">
+      <div class="chips"><span class="chip">Мастера от 10 лет</span><i></i><span class="chip round" id="brandCount">20 брендов</span></div>
+      <a class="cta" href="https://n748994.yclients.com/company/704932/create-record/masters-list" target="_blank" rel="noopener"><small>Онлайн, 24/7</small>Записаться в Бизу</a>
+    </div>
+  </div>
+</header>
+
+<!-- ZOOM -->
+<section class="zoom" id="zoom" aria-label="Bisous">
+  <div class="zoom-stick">
+    <div class="zoom-under"><p><span class="lbl">с французского</span>Bisous — лёгкий поцелуй в щёку. Так во Франции здороваются с теми, кого любят</p></div>
+    <canvas id="zc" aria-hidden="true"></canvas>
+    <div class="zoom-hint">Листайте</div>
+  </div>
+</section>
+
+<!-- ABOUT (red) -->
+<section class="about wrap" id="about">
+  <div class="about-grid">
+    <h2>Любовное послание себе</h2>
+    <div class="txt">
+      <p>Через прикосновение можно сказать многое: нежность, заботу, любовь. Забота о себе, внешняя и внутренняя, лежит в основе здоровых отношений с собой.</p>
+      <p>В Бизу работают с новыми технологиями и аппаратным уходом, а средства подбирают из премиальных линеек мирового уровня. Окрашивание, уход за лицом и телом, маникюр и педикюр в одном светлом пространстве на втором этаже PKROVSKY.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICE -->
+<section class="sec wrap" id="price">
+  <div class="sec-head">
+    <span class="lbl">Прайс</span>
+    <h2>Услуги и цены</h2>
+    <p>У каждой процедуры указаны время и бренд, на котором работает мастер. Где цена задана диапазоном, итог зависит от длины волос и мастера.</p>
+  </div>
+  <div class="tabs cells" role="tablist" id="tabs"></div>
+  <div id="panel" class="price-panel" role="tabpanel"></div>
+  <div class="price-foot"><span>Цены в рублях. В продаже есть подарочные сертификаты.</span><a class="btn" href="https://n748994.yclients.com/company/704932/create-record/masters-list" target="_blank" rel="noopener">Выбрать время <span>→</span></a></div>
+</section>
+
+<!-- SIGNATURE -->
+<section class="sec wrap" id="signature">
+  <div class="sec-head">
+    <span class="lbl">Ритуалы</span>
+    <h2>За чем приходят в Бизу</h2>
+    <p>Три ухода, которые гости выбирают снова и снова.</p>
+  </div>
+  <div class="sig">
+    <article>
+      <span class="lbl kind">Волосы · Италия</span>
+      <h3>Nashi Argan</h3>
+      <p>Люксовый уход с маслом арганы и экстрактом льняного семени. Глубокое увлажнение и восстановление, массаж головы и плотный парфюмерный аромат превращают уход в спа-ритуал.</p>
+      <ul><li>Filler Service, 90 мин</li><li>Filler Therapy, 90 мин</li><li>SPA-уход для повреждённых волос</li></ul>
+      <div class="from"><span class="lbl">от</span><span class="mono">4 000 ₽</span></div>
+    </article>
+    <article>
+      <span class="lbl kind">Руки и стопы · Франция</span>
+      <h3>La Sultane de&nbsp;Saba</h3>
+      <p>Концепция бренда построена на старинных восточных ритуалах красоты, которые передавались от матери к дочери. В Бизу на нём делают SPA-маникюр, SPA-педикюр и уход за руками и ногами.</p>
+      <ul><li>SPA-маникюр, 120 мин</li><li>Уход за руками, 30 мин</li><li>Уход за ногами, 30 мин</li></ul>
+      <div class="from"><span class="lbl">от</span><span class="mono">2 200 ₽</span></div>
+    </article>
+    <article>
+      <span class="lbl kind">Тело и лицо · аппарат</span>
+      <h3>Эндосфера</h3>
+      <p>Компрессионная микровибрация улучшает кровообращение и лимфоток, снимает отёки и мышечную усталость. Курс моделирует фигуру, уменьшает целлюлит и возвращает коже тонус.</p>
+      <ul><li>Тело, 75 мин</li><li>Лицо, 40 мин</li><li>Абонементы на 6 и 12 процедур</li></ul>
+      <div class="from"><span class="lbl">от</span><span class="mono">5 000 ₽</span></div>
+    </article>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section class="sec wrap" id="brands">
+  <div class="sec-head">
+    <span class="lbl">Бренды</span>
+    <h2>На чём мы работаем</h2>
+    <p>Профессиональные линейки из Японии, Италии, Франции, Австралии и США. Каждую мастер подбирает под ваши волосы и кожу.</p>
+  </div>
+  <div class="brands" id="brandgrid"></div>
+</section>
+
+<!-- TEAM -->
+<section class="sec wrap" id="team">
+  <div class="sec-head">
+    <span class="lbl">Мастера</span>
+    <h2>Специалисты</h2>
+    <p>Опыт каждого мастера от 10 лет. Запишитесь сразу к своему: ссылка откроет его расписание.</p>
+  </div>
+  <div class="team" id="teamlist"></div>
+</section>
+
+<!-- REVIEWS -->
+<section class="sec wrap" id="reviews">
+  <div class="sec-head">
+    <span class="lbl">Отзывы</span>
+    <h2>Что говорят гости</h2>
+    <p>Отзывы из YCLIENTS и 2ГИС.</p>
+  </div>
+  <div class="revs">
+    <figure><blockquote>Встреча с Натальей всегда праздник и настроение на весь день. Безупречная работа и шикарный результат.</blockquote><figcaption><span>Мария, постоянная гостья</span><span class="stars" aria-label="5 из 5">★★★★★</span></figcaption></figure>
+    <figure><blockquote>Очень стильный, современный салон, много воздуха и света. Приятная, располагающая обстановка.</blockquote><figcaption><span>Елена, постоянная гостья</span><span class="stars" aria-label="5 из 5">★★★★★</span></figcaption></figure>
+    <figure><blockquote>Марина посоветовала подходящий уход и сделала укладку ровно как я просила. Укладка пережила весь вечер.</blockquote><figcaption><span>Даша Филатова</span><span class="stars" aria-label="5 из 5">★★★★★</span></figcaption></figure>
+  </div>
+</section>
+
+<!-- GIFT -->
+<section class="sec wrap" id="gift">
+  <div class="gift">
+    <div><h2>Подарочный сертификат: <em>лучший подарок</em> себе и&nbsp;близким</h2><p>На любую сумму или конкретную процедуру. Оформляется онлайн.</p></div>
+    <a class="btn" href="https://o6906.yclients.com/loyalty" target="_blank" rel="noopener">Заказать сертификат <span>→</span></a>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<footer class="contacts wrap" id="contacts">
+  <div class="grid">
+    <h2>Ждём вас <em>в&nbsp;Бизу</em></h2>
+    <div class="col">
+      <div><div class="k">Адрес</div><div class="v">Екатеринбург, Розы Люксембург, 4<br>PKROVSKY, 2 этаж</div></div>
+      <div><div class="k">Часы</div><div class="v mono">Ежедневно 10:00–21:00</div></div>
+    </div>
+    <div class="col">
+      <div><div class="k">Телефон</div><a class="phone" href="tel:+73432080101">+7 343 208-01-01</a></div>
+      <a class="btn" href="https://n748994.yclients.com/company/704932/create-record/masters-list" target="_blank" rel="noopener">Записаться онлайн <span>→</span></a>
+      <a class="btn ghost" href="https://api.whatsapp.com/send/?phone=79193934704" target="_blank" rel="noopener">Написать в WhatsApp <span>→</span></a>
+    </div>
+  </div>
+  <div class="foot"><b>бизу</b><span>Time to shine · Пространство красоты в PKROVSKY</span></div>
+</footer>
+
+<script>
+/* ---------- ДАННЫЕ ПРАЙСА (из price.pdf) ---------- */
+const P = [
+ {id:"nails", t:"Маникюр", groups:[
+  {h:"Без покрытия", r:[
+   ["SPA-маникюр",120,5100,["Bandi","Fedua","La Sultane de Saba"]],
+   ["Маникюр аппаратный, классический",60,3100],
+   ["Пилочный маникюр",60,3900],
+   ["Японский маникюр",90,3900],
+   ["Детский маникюр, до 10 лет",60,1700]]},
+  {h:"С покрытием", r:[
+   ["SPA-маникюр, цветное покрытие лак",120,5500,["Bandi","Fedua","La Sultane de Saba"]],
+   ["Маникюр, цветное покрытие лак",120,3600],
+   ["Маникюр гель-лак",120,4500,["Christina Fitzgerald","Fedua","Luxio"]],
+   ["Пилочный маникюр, лак",120,4400,["Londontown"]],
+   ["Пилочный маникюр, гель-лак",120,5200,["Christina Fitzgerald","Fedua","Luxio"]]]},
+  {h:"Дополнительно", r:[
+   ["Уход за руками",30,2200,["La Sultane de Saba"]],
+   ["Уход за руками",30,2200,["Fedua"]],
+   ["Покрытие френч",60,2200],
+   ["Покрытие цветной лак",60,1200],
+   ["Массаж рук",30,2200],
+   ["Ремонт или укрепление 1 ногтя",30,220],
+   ["Дизайн 1 ногтя",15,220],
+   ["Снятие гель-лака, первый визит",30,1000]]}]},
+ {id:"pedi", t:"Педикюр", groups:[
+  {h:"Педикюр", r:[
+   ["Smart-педикюр, лак",120,4600],
+   ["Smart-педикюр, гель-лак",120,5500],
+   ["Педикюр, лак",120,4600,["Gehwol"]],
+   ["Педикюр, гель-лак",120,5500,["Gehwol"]],
+   ["SPA-педикюр без покрытия",90,6500],
+   ["SPA-педикюр, гель-лак",150,7500],
+   ["Педикюр без обработки стопы, лак",90,4300],
+   ["Педикюр без обработки стопы, гель-лак",90,4600]]},
+  {h:"Дополнительно", r:[
+   ["Уход за ногами",30,2200,["La Sultane de Saba"]],
+   ["Уход за ногами",30,2200,["Fedua"]],
+   ["Массаж стоп и голеней",20,2200]]}]},
+ {id:"hair", t:"Волосы", groups:[
+  {h:"Укладки и стрижки", r:[
+   ["Укладка","60–90",[3600,5500]],
+   ["Стрижка женская",90,5000],
+   ["Стрижка женская, топ-мастер",90,6500],
+   ["Стрижка детская, до 10 лет",60,2500],
+   ["Стрижка чёлки",30,2000]]},
+  {h:"Колористика", r:[
+   ["Окрашивание корней",120,[7700,10300]],
+   ["Окрашивание в один тон",180,[12100,18200]],
+   ["Окрашивание в сложных техниках","240–480",[18200,36300]]]}]},
+ {id:"care", t:"Уход за волосами", groups:[
+  {h:"Уходы", r:[
+   ["«Абсолютное счастье»",120,[3600,13500],["Lebel"]],
+   ["Уход Inkarami",90,[7600,18700],["Tokio Inkarami"]],
+   ["Уход Leaf Flower",90,[7600,10200],["Leaf Flower"]],
+   ["Уход для абсолютной красоты волос",90,[3500,8500],["Davines"]],
+   ["Экспресс-уход с коктейлем Natural Tech Tailoring",60,[2800,6800],["Davines"]]]},
+  {h:"Nashi Argan", r:[
+   ["Filler Service",90,[4300,6100],["Nashi Argan"]],
+   ["Filler Therapy",90,[7900,10300],["Nashi Argan"]],
+   ["SPA-уход для повреждённых волос",90,[4000,6100],["Nashi Argan"]]]}]},
+ {id:"men", t:"Мужской зал", groups:[
+  {h:"Стрижки", r:[
+   ["Стрижка мужская",90,5000],
+   ["Стрижка мужская, топ-мастер",90,6000]]},
+  {h:"Колористика", r:[
+   ["Окрашивание в один тон",120,7000],
+   ["Окрашивание в сложных техниках","240–360",[11000,33000]],
+   ["Камуфляж седины",60,4400]]}]},
+ {id:"brows", t:"Макияж, брови, ресницы", groups:[
+  {h:"Макияж", r:[
+   ["Макияж дневной",60,7000],
+   ["Макияж вечерний",90,9000],
+   ["Макияж свадебный",90,11000],
+   ["Образ: макияж и укладка",60,14000]]},
+  {h:"Брови и ресницы", r:[
+   ["Оформление бровей в фирменной технике",60,[2700,2900]],
+   ["Оформление и окрашивание бровей",30,3800],
+   ["Мужское оформление бровей",30,2700],
+   ["Долговременная укладка бровей",60,4500,null,"окрашивание на усмотрение мастера"],
+   ["Комплекс: укладка, оформление и окрашивание",90,5600],
+   ["Ламинирование ресниц",30,5600,["Ellebana"],"окрашивание входит в стоимость"],
+   ["Окрашивание ресниц",60,1800],
+   ["Депиляция, малая зона",30,1000],
+   ["Депиляция, большая зона",30,1500]]}]},
+ {id:"face", t:"Лицо", groups:[
+  {h:"Уход за лицом", r:[
+   ["Скульптурирующий массаж лица",30,3900,["Forlled"]],
+   ["Скульптурирующий массаж лица",60,4400,["Forlled"]],
+   ["Глубокое комплексное очищение кожи",90,6600,["Holyland"]],
+   ["Увлажнение, лифтинг и антиоксидантная защита",90,7300,["Forlled"]],
+   ["Лифтинг-программа объёмного 3D-моделирования",90,8300,["Forlled"]],
+   ["Кислородная терапия и активация тканевого дыхания",90,7300,["Forlled"]],
+   ["Антиоксидантная защита с микронизированной платиной",90,8300,["Forlled"]]]}]},
+ {id:"body", t:"Тело", groups:[
+  {h:"Массаж", r:[
+   ["Восстановительный, антицеллюлитный, лимфодренажный",30,3600,["Linda Kristel"]],
+   ["Восстановительный, антицеллюлитный, лимфодренажный",60,5500,["Linda Kristel"]],
+   ["Восстановительный, антицеллюлитный, лимфодренажный",90,7300,["Linda Kristel"],"абонемент на 6 процедур + 1 в подарок"]]},
+  {h:"Программы", r:[
+   ["Коррекция отёчного целлюлита",90,8300,["Arosha"]],
+   ["Коррекция фиброзного целлюлита",90,8300,["Arosha"]],
+   ["Тонус, упругость и лифтинг кожи",90,8300,["Arosha"]],
+   ["Обёртывание с морскими водорослями",90,7700,["Linda Kristel"]]]}]},
+ {id:"endo", t:"Эндосфера", groups:[
+  {h:"Тело", r:[
+   ["Разовое посещение",75,6600],
+   ["Абонемент, 6 процедур",null,33000],
+   ["Абонемент, 12 процедур",null,72600]]},
+  {h:"Лицо", r:[
+   ["Разовое посещение",40,5000],
+   ["Абонемент, 6 процедур",null,25000],
+   ["Абонемент, 12 процедур",null,55000],
+   ["Комплекс: тело и лицо",115,11000]]}]}
+];
+
+const BRANDS = [
+ ["Oribe","Волосы · США"],["Kevin Murphy","Волосы · Австралия"],["Tokio Inkarami","Волосы · Япония"],["Lebel","Волосы · Япония"],
+ ["Nashi Argan","Волосы · Италия"],["Davines","Волосы · Италия"],["Leaf Flower","Волосы · Япония"],["Kydra","Окрашивание · Франция"],
+ ["La Sultane de Saba","Ритуалы · Франция"],["Christina Fitzgerald","Ногти · Великобритания"],["Fedua","Руки и стопы"],["Luxio","Гель-лак · Канада"],
+ ["Bandi","SPA-маникюр · Корея"],["Londontown","Лаки · США"],["Gehwol","Стопы · Германия"],["Forlled","Лицо · Япония"],
+ ["Holyland","Лицо · Израиль"],["Arosha","Тело · Италия"],["Linda Kristel","Тело · Италия"],["Ellebana","Ресницы · Австралия"]
+];
+
+const TEAM = [
+ ["Мария Тарасова","Парикмахер-стилист","m2058029"],
+ ["Наталья Потрясай","Парикмахер-стилист","m2648373"],
+ ["Марина Малиновская","Стилист","m3374646"],
+ ["Наталья Глухова","Мастер маникюрного сервиса","m2058032"],
+ ["Алена Сливка","Мастер маникюрного сервиса","m3322229"],
+ ["Елена Зинатуллина","Мастер маникюрного сервиса","m3624222"],
+ ["Светлана Гарусова","Массажист","m2666876"],
+ ["Наталья Казанцева","Массажист","m3584309"]
+];
+
+/* ---------- РЕНДЕР ---------- */
+const fmt = n => n.toLocaleString("ru-RU").replace(/ /g," ");
+const price = p => Array.isArray(p) ? `${fmt(p[0])}–${fmt(p[1])} ₽` : `${fmt(p)} ₽`;
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+const count = c => c.groups.reduce((a,g)=>a+g.r.length,0);
+document.getElementById("dirs").innerHTML = P.map(c=>`<a href="#price" data-tab="${c.id}"><span>${esc(c.t)}</span><span class="mono">${count(c)}</span></a>`).join("");
+document.getElementById("brandCount").textContent = BRANDS.length + " брендов";
+
+const tabs = document.getElementById("tabs"), panel = document.getElementById("panel");
+tabs.innerHTML = P.map(c=>`<button class="cell" role="tab" id="tab-${c.id}" data-tab="${c.id}" aria-selected="false">${esc(c.t)}</button>`).join("");
+function show(id){
+  const c = P.find(x=>x.id===id) || P[0];
+  tabs.querySelectorAll("[role=tab]").forEach(b=>b.setAttribute("aria-selected", b.dataset.tab===c.id));
+  panel.setAttribute("aria-labelledby","tab-"+c.id);
+  panel.innerHTML = c.groups.map(g=>`<div class="pgroup"><h3>${esc(g.h)}<span class="mono">${g.r.length}</span></h3>${
+    g.r.map(([n,t,p,br,note])=>`<div class="prow"><div class="nm">${esc(n)}${note?`<span class="note">${esc(note)}</span>`:""}${br?`<div class="br">${br.map(b=>`<span>${esc(b)}</span>`).join("")}</div>`:""}</div><span class="t mono">${t?esc(t)+" мин":""}</span><span class="p">${price(p)}</span></div>`).join("")
+  }</div>`).join("");
+  try{localStorage.setItem("bz-tab",c.id)}catch(e){}
+}
+let start="nails"; try{start=localStorage.getItem("bz-tab")||start}catch(e){}
+show(start);
+document.addEventListener("click",e=>{const t=e.target.closest("[data-tab]"); if(t) show(t.dataset.tab);});
+
+document.getElementById("brandgrid").innerHTML = BRANDS.map(([n,k])=>`<div><small>${esc(k)}</small><b>${esc(n)}</b></div>`).join("");
+document.getElementById("teamlist").innerHTML = TEAM.map(([n,r,m])=>`<a href="https://n748994.yclients.com/company/704932/select-master?o=${m}" target="_blank" rel="noopener"><span class="n">${esc(n)}</span><span class="r">${esc(r)}</span><span class="go">Записаться →</span></a>`).join("");
+
+/* ---------- ЛИНИЯ-НИТЬ В ГЕРОЕ ---------- */
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+(function(){
+  const p=document.getElementById("thread"); if(reduce) return;
+  const L=p.getTotalLength(); p.style.strokeDasharray=L; p.style.strokeDashoffset=L;
+  p.style.animation="draw 2.4s cubic-bezier(.6,.1,.2,1) .2s forwards";
+})();
+
+/* ---------- ВЛЁТ В БУКВУ O ---------- */
+/* Рисуем на canvas: слово BISOUS задано векторными контурами (Path2D), и каждый кадр
+   перерисовывается заново в нужном масштабе. Нет шрифта, маски и CSS-масштабирования,
+   поэтому буквы не пропадают, не мерцают и не дают «лесенку» ни на одной видеокарте. */
+(function(){
+  if(reduce) return;
+  const sec=document.getElementById("zoom"), cv=document.getElementById("zc"), ctx=cv.getContext("2d"),
+        under=sec.querySelector(".zoom-under"), hint=sec.querySelector(".zoom-hint");
+  const WORD=new Path2D("M45 -708 140 -699C141 -598 141 -498 141 -398V-356C141 -250 141 -145 140 -42L45 -33V0H353C601 0 674 -105 674 -204C674 -306 603 -377 430 -394C581 -420 632 -489 632 -566C632 -668 560 -741 378 -741H45ZM281 -370H337C468 -370 529 -316 529 -202C529 -94 461 -36 347 -36H284C281 -141 281 -249 281 -370ZM284 -704H340C451 -704 495 -652 495 -563C495 -462 439 -404 328 -404H281C281 -507 281 -606 284 -704Z M743 -708 838 -699C840 -597 840 -496 840 -394V-346C840 -243 840 -141 838 -42L743 -33V0H1078V-33L984 -42C982 -143 982 -245 982 -347V-394C982 -497 982 -599 984 -699L1078 -708V-741H743Z M1391 19C1567 19 1669 -68 1669 -198C1669 -307 1617 -366 1466 -432L1416 -454C1343 -486 1301 -525 1301 -596C1301 -675 1363 -719 1452 -719C1482 -719 1505 -715 1529 -704L1572 -547H1625L1632 -703C1580 -739 1514 -759 1436 -759C1285 -759 1177 -686 1177 -555C1177 -441 1245 -375 1374 -318L1420 -298C1510 -259 1540 -223 1540 -154C1540 -70 1480 -22 1378 -22C1335 -22 1303 -27 1268 -42L1225 -205H1172L1166 -41C1222 -4 1309 19 1391 19Z M2094 19C2279 19 2439 -118 2439 -370C2439 -623 2278 -759 2094 -759C1910 -759 1749 -621 1749 -370C1749 -117 1910 19 2094 19ZM2094 -18C1962 -18 1898 -170 1898 -370C1898 -569 1962 -722 2094 -722C2226 -722 2289 -569 2289 -370C2289 -170 2226 -18 2094 -18Z M2997 -708 3114 -694 3116 -312C3118 -128 3052 -54 2929 -54C2813 -54 2749 -121 2749 -305V-401C2749 -501 2749 -600 2750 -699L2850 -708V-741H2515V-708L2604 -700C2607 -600 2607 -500 2607 -401V-290C2607 -63 2721 19 2888 19C3061 19 3156 -83 3158 -304L3161 -694L3262 -708V-741H2997Z M3561 19C3737 19 3839 -68 3839 -198C3839 -307 3787 -366 3636 -432L3586 -454C3513 -486 3471 -525 3471 -596C3471 -675 3533 -719 3622 -719C3652 -719 3675 -715 3699 -704L3742 -547H3795L3802 -703C3750 -739 3684 -759 3606 -759C3455 -759 3347 -686 3347 -555C3347 -441 3415 -375 3544 -318L3590 -298C3680 -259 3710 -223 3710 -154C3710 -70 3650 -22 3548 -22C3505 -22 3473 -27 3438 -42L3395 -205H3342L3336 -41C3392 -4 3479 19 3561 19Z");
+  const G={w:3881,y0:-759.0,y1:19.0,sx:1823.5,sy:-370.4}; // габариты слова и точка в левом штрихе O
+  let vw=0, vh=0, dpr=1, base=1, bx=0, by=0, ox=0, oy=0, bg="#fff", red="#d3263a", ticking=false, last=-1;
+  function colors(){ const cs=getComputedStyle(document.documentElement); bg=cs.getPropertyValue("--bg").trim()||bg; red=cs.getPropertyValue("--red").trim()||red; }
+  function layout(){
+    vw=cv.clientWidth||innerWidth; vh=cv.clientHeight||innerHeight;
+    dpr=Math.min(window.devicePixelRatio||1, 2);
+    cv.width=Math.round(vw*dpr); cv.height=Math.round(vh*dpr);
+    base=Math.min(vw*0.86/G.w, vh*0.5/(G.y1-G.y0));
+    bx=(vw-G.w*base)/2; by=vh/2-(G.y0+G.y1)/2*base;
+    ox=bx+G.sx*base; oy=by+G.sy*base;
+    colors(); last=-1; draw();
+  }
+  function progress(){ const r=sec.getBoundingClientRect(), total=sec.offsetHeight-innerHeight; return Math.min(1,Math.max(0,-r.top/total)); }
+  function draw(){
+    ticking=false;
+    const k=progress(); if(k===last) return; last=k;
+    const z=Math.min(1,k/0.65), s=Math.pow(90,z); // экспоненциальный зум: скорость ощущается ровной
+    ctx.setTransform(1,0,0,1,0,0);
+    if(z>=1){ ctx.fillStyle=red; ctx.fillRect(0,0,cv.width,cv.height); }
+    else{
+      ctx.fillStyle=bg; ctx.fillRect(0,0,cv.width,cv.height);
+      // экранная точка = o + (p - o)*s, где p = b + glyph*base
+      const sc=base*s*dpr;
+      ctx.setTransform(sc,0,0,sc,(ox+(bx-ox)*s)*dpr,(oy+(by-oy)*s)*dpr);
+      ctx.fillStyle=red; ctx.fill(WORD,"evenodd");
+    }
+    under.style.setProperty("--uo", Math.max(0,Math.min(1,(k-0.66)/0.2)));
+    hint.style.setProperty("--ho", Math.max(0,1-k*6));
+  }
+  const req=()=>{ if(!ticking){ ticking=true; requestAnimationFrame(draw); } };
+  addEventListener("scroll",req,{passive:true});
+  addEventListener("resize",layout);
+  matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",()=>{colors();last=-1;draw();});
+  new MutationObserver(()=>{colors();last=-1;draw();}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+  layout();
+})();
+
+/* ---------- КУРСОР-КВАДРАТ ---------- */
+(function(){
+  if(!matchMedia("(pointer:fine)").matches) return;
+  const c=document.querySelector(".cur"); document.documentElement.classList.add("has-cur");
+  let x=-100,y=-100,cx=x,cy=y;
+  addEventListener("mousemove",e=>{x=e.clientX;y=e.clientY;});
+  document.addEventListener("mouseover",e=>c.classList.toggle("big",!!e.target.closest("a,button")));
+  document.addEventListener("mouseleave",()=>{x=y=-100});
+  (function loop(){cx+= (x-cx)*(reduce?1:.35); cy+=(y-cy)*(reduce?1:.35); c.style.transform=`translate3d(${cx-6}px,${cy-6}px,0)`; requestAnimationFrame(loop);})();
+})();
+</script>
+
+</body></html>
